@@ -1,0 +1,15 @@
+{
+  "clientId": "NWIND",
+  "invoices": [],
+  "totals": {
+    "activeInvoiceCount": 0,
+    "invoiceCount": 0,
+    "outstandingIncGst": 0,
+    "paidIncGst": 0,
+    "purchasedExGst": 0,
+    "purchasedIncGst": 0,
+    "remainingExGst": 0,
+    "remainingOnPaidInvoicesExGst": 0
+  },
+  "warnings": []
+}

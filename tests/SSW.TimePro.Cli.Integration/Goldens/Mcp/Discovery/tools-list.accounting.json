@@ -1,5 +1,5 @@
 {
-  "count": 48,
+  "count": 49,
   "tools": [
     {
       "description": "Accept a suggested timesheet, converting it into a real timesheet. Returns the entry as saved.",
@@ -306,6 +306,25 @@
         "type": "object"
       },
       "name": "get_client_outstanding"
+    },
+    {
+      "description": "Get a client\u0027s prepaid budget: every prepaid invoice with its payment status (paid, partiallyPaid, unpaid), paid and outstanding amounts, and remaining credit, plus totals. totals.remainingExGst is the credit left to draw down; totals.remainingOnPaidInvoicesExGst is the part the client has already paid for. Read warnings before quoting totals. Find the client ID with SearchClients.",
+      "execution": {
+        "taskSupport": "optional"
+      },
+      "inputSchema": {
+        "properties": {
+          "clientId": {
+            "description": "Client ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientId"
+        ],
+        "type": "object"
+      },
+      "name": "get_client_prepaid_budget"
     },
     {
       "description": "Get the current employee\u0027s billing rate for a client. Includes rate expiry info.",

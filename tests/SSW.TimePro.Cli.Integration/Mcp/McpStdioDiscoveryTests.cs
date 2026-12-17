@@ -13,7 +13,7 @@ namespace SSW.TimePro.Cli.Integration.Mcp;
 public class McpStdioDiscoveryTests
 {
     public const int DefaultToolCount = 19;
-    public const int AccountingEnabledToolCount = 48;
+    public const int AccountingEnabledToolCount = 49;
 
     [Fact]
     public async Task ToolsList_WithAccountingDisabled_MatchesGolden()

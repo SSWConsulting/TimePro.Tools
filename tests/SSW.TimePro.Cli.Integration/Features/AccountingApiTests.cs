@@ -314,6 +314,39 @@ public class AccountingApiTests : TestBase
     }
 
     [Fact]
+    public async Task ClientPrepaidBudget_RollsUpPrepaidInvoicesFromTheClientInvoiceTable()
+    {
+        WireMock.Given(
+            Request.Create().WithPath("/api/ClientInvoice/GetByClientId/NWIND").UsingGet()
+        ).RespondWith(
+            Response.Create().WithStatusCode(200).WithHeader("Content-Type", "application/json")
+                .WithBody("""
+                {
+                  "Invoices": [
+                    {"InvoiceID": 142, "ClientID": "NWIND", "InvoiceType": "Prepaid", "CurrencyID": "AUD", "DateCreated": "2026-06-01T00:00:00",
+                     "SubTotal": 3000, "SellTotal": 3300, "PaidAmt": 0, "OSAmt": 3300, "RemainingPrepaidCredit": 3000, "IsCreditNote": false},
+                    {"InvoiceID": 108, "ClientID": "NWIND", "InvoiceType": "Time", "CurrencyID": "AUD", "DateCreated": "2026-04-01T00:00:00",
+                     "SubTotal": 500, "SellTotal": 550, "PaidAmt": 550, "OSAmt": 0, "IsCreditNote": false},
+                    {"InvoiceID": 42, "ClientID": "NWIND", "InvoiceType": "Prepaid", "CurrencyID": "AUD", "DateCreated": "2026-01-15T00:00:00",
+                     "SubTotal": 2000, "SellTotal": 2200, "PaidAmt": 2200, "OSAmt": 0, "RemainingPrepaidCredit": 450.5, "IsCreditNote": false}
+                  ],
+                  "Total": 3
+                }
+                """)
+        );
+
+        var budget = await SSW.TimePro.Cli.Features.Prepaid.ClientPrepaidBudgetService.FetchAsync(
+            ApiClient, "NWIND", CancellationToken.None);
+
+        budget.Invoices.Select(i => i.InvoiceId).Should().Equal(142, 42);
+        budget.Invoices.Select(i => i.PaymentStatus).Should().Equal("unpaid", "paid");
+        budget.Totals.RemainingExGst.Should().Be(3450.5m);
+        budget.Totals.RemainingOnPaidInvoicesExGst.Should().Be(450.5m);
+        budget.Totals.OutstandingIncGst.Should().Be(3300m);
+        budget.Warnings.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task GetPrepaidStatusSummary_ComposesStructuredAmounts()
     {
         WireMock.Given(

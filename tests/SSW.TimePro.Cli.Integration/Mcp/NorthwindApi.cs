@@ -42,7 +42,7 @@ public static class NorthwindApi
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase
     };
 
-    /// <summary>Registers every route the 48 MCP tools can reach, populated with Northwind data.</summary>
+    /// <summary>Registers every route the 49 MCP tools can reach, populated with Northwind data.</summary>
     public static void StubAll(WireMockServer server)
     {
         StubIdentity(server);

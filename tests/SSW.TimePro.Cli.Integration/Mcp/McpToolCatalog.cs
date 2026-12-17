@@ -376,6 +376,12 @@ public static class McpToolCatalog
             EmptyBody = "[]"
         },
 
+        new("GetClientPrepaidBudget", "populated", (h, ct) => h.Accounting.GetClientPrepaidBudget(Client, ct))
+        {
+            PrimaryRoute = $"/api/ClientInvoice/GetByClientId/{Client}",
+            EmptyBody = """{"invoices":[],"total":0}"""
+        },
+
         new("GetPrepaidStatus", "populated", (h, ct) => h.Accounting.GetPrepaidStatus(NorthwindApi.InvoiceId, ct))
         {
             PrimaryRoute = $"/api/v2/ClientInvoice/{NorthwindApi.InvoiceId}",

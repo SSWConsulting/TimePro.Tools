@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using ModelContextProtocol.Server;
 using SSW.TimePro.Cli.Features.Leave;
+using SSW.TimePro.Cli.Features.Prepaid;
 using SSW.TimePro.Cli.Infrastructure.ApiClient;
 using SSW.TimePro.Cli.Infrastructure.Config;
 using SSW.TimePro.Cli.Shared.Models;
@@ -450,6 +451,17 @@ public class AccountingMcpTools
     }
 
     // ─── Prepaid ────────────────────────────────────────────────────────────
+
+    [McpServerTool]
+    [Description("Get a client's prepaid budget: every prepaid invoice with its payment status (paid, partiallyPaid, unpaid), paid and outstanding amounts, and remaining credit, plus totals. totals.remainingExGst is the credit left to draw down; totals.remainingOnPaidInvoicesExGst is the part the client has already paid for. Read warnings before quoting totals. Find the client ID with SearchClients.")]
+    public async Task<string> GetClientPrepaidBudget(
+        [Description("Client ID")] string clientId,
+        CancellationToken ct = default)
+    {
+        if (NotAuthed(out var err)) return err;
+        var budget = await ClientPrepaidBudgetService.FetchAsync(_api, clientId, ct);
+        return JsonSerializer.Serialize(budget, JsonOpts);
+    }
 
     [McpServerTool]
     [Description("Get structured prepaid drawdown totals for an invoice: original, drawnDown, credited, and remaining amounts split into exGst/gst/incGst. remaining.exGst is sourced from the existing client invoice table endpoint's ledger-backed RemainingPrepaidCredit.")]

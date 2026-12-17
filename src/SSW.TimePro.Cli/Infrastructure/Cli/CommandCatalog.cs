@@ -64,7 +64,7 @@ public static class CommandCatalog
         Branch("product", ProductCommands),
         Branch("prod", ProductCommands),
         Branch("recurring", "list", "get"),
-        Branch("prepaid", "summary", "status"),
+        Branch("prepaid", "budget", "summary", "status"),
         Branch("unbilled", "list"),
         Branch("user", "me", "list", "get"),
         Branch("blog", "list"),

@@ -46,7 +46,11 @@ public class BudgetCommand : AsyncCommand<BudgetCommand.Settings>
             {
                 if (b.Invoices.Count == 0)
                 {
-                    AnsiConsole.MarkupLine($"[yellow]No prepaid invoices for client {Markup.Escape(b.ClientId)}.[/]");
+                    // A truncated table with no prepaid rows means "unknown", not "no credit".
+                    AnsiConsole.MarkupLine(b.IsTruncated
+                        ? $"[yellow]No prepaid invoices in the returned rows ({b.RowsChecked} of {b.RowsReported} checked).[/]"
+                        : $"[yellow]No prepaid invoices for client {Markup.Escape(b.ClientId)}.[/]");
+                    WriteWarnings(b);
                     return;
                 }
 
@@ -86,8 +90,7 @@ public class BudgetCommand : AsyncCommand<BudgetCommand.Settings>
                 AnsiConsole.MarkupLine(
                     $"[dim]Purchased ${t.PurchasedIncGst:N2} inc GST, paid ${t.PaidIncGst:N2}, outstanding ${t.OutstandingIncGst:N2}[/]");
 
-                foreach (var warning in b.Warnings)
-                    OutputHelper.WriteWarning(warning);
+                WriteWarnings(b);
             });
 
             return 0;
@@ -97,5 +100,11 @@ public class BudgetCommand : AsyncCommand<BudgetCommand.Settings>
             OutputHelper.WriteApiError(ex, settings.Json);
             return 1;
         }
+    }
+
+    private static void WriteWarnings(ClientPrepaidBudget budget)
+    {
+        foreach (var warning in budget.Warnings)
+            OutputHelper.WriteWarning(warning);
     }
 }

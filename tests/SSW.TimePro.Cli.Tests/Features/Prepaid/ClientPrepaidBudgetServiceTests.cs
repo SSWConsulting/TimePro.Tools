@@ -143,6 +143,28 @@ public class ClientPrepaidBudgetServiceTests
     }
 
     [Fact]
+    public void Build_TruncatedTableWithNoPrepaidRows_IsUnknownNotEmpty()
+    {
+        var table = Table(Invoice(108, type: "Time", remaining: null));
+        table.Total = 2;
+
+        var budget = ClientPrepaidBudgetService.Build("NWIND", table);
+
+        budget.Invoices.Should().BeEmpty();
+        budget.IsTruncated.Should().BeTrue();
+        (budget.RowsChecked, budget.RowsReported).Should().Be((1, 2));
+        budget.Warnings.Should().ContainSingle(w => w.Contains("1 of 2"));
+    }
+
+    [Fact]
+    public void Build_CompleteTable_IsNotTruncated()
+    {
+        var budget = ClientPrepaidBudgetService.Build("NWIND", Table(Invoice(108, type: "Time", remaining: null)));
+
+        budget.IsTruncated.Should().BeFalse();
+    }
+
+    [Fact]
     public void Build_WarnsOnMixedCurrencies()
     {
         var budget = ClientPrepaidBudgetService.Build("NWIND", Table(

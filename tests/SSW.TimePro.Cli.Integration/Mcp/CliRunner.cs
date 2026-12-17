@@ -71,6 +71,9 @@ public static class CliRunner
                 Interactive = InteractionSupport.No,
                 Out = new AnsiConsoleOutput(stdout)
             });
+            // A captured writer has no terminal, so Spectre falls back to the host's width, which
+            // is 0 without one and truncates every human-path line. Pin it so they render anywhere.
+            AnsiConsole.Console.Profile.Width = 120;
 
             var exitCode = await app.RunAsync(args, ct);
             return new Result(exitCode, stdout.ToString(), stderr.ToString());

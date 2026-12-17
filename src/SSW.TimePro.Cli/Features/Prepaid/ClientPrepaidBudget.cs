@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using SSW.TimePro.Cli.Infrastructure.ApiClient;
 using SSW.TimePro.Cli.Shared.Models;
 
@@ -16,6 +17,18 @@ public sealed class ClientPrepaidBudget
     public required List<ClientPrepaidInvoice> Invoices { get; init; }
     /// <summary>Conditions that make the totals unsafe to quote as-is. Always present, possibly empty.</summary>
     public required List<string> Warnings { get; init; }
+
+    /// <summary>Invoice rows the API returned and were checked. Not serialised: the warning carries it.</summary>
+    [JsonIgnore]
+    public int RowsChecked { get; init; }
+
+    /// <summary>Invoices the API says the client has, which can exceed <see cref="RowsChecked"/>.</summary>
+    [JsonIgnore]
+    public int RowsReported { get; init; }
+
+    /// <summary>True when the API returned fewer rows than it reported, so absence proves nothing.</summary>
+    [JsonIgnore]
+    public bool IsTruncated => RowsReported > RowsChecked;
 }
 
 public sealed class ClientPrepaidTotals
@@ -133,7 +146,9 @@ public static class ClientPrepaidBudgetService
             ClientId = clientId,
             Totals = totals,
             Invoices = prepaid,
-            Warnings = warnings
+            Warnings = warnings,
+            RowsChecked = rows.Count,
+            RowsReported = Math.Max(table?.Total ?? 0, rows.Count)
         };
     }
 

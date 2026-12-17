@@ -172,6 +172,7 @@ tp ts get 2026-03-12       # Specific date
 | `tp client billable-work` | Clients above a billable-work threshold, with first invoice date |
 | `tp unbilled list --client ID` | Unbilled timesheets for a client |
 | `tp recurring list / get` | Recurring invoice templates |
+| `tp prepaid budget CLIENT_ID` | A client's prepaid credit across all prepaid invoices, with payment status (`--json`) |
 | `tp prepaid summary / status INVOICE_ID` | Prepaid drawdown totals / PDF report |
 
 All read commands support `--json` for machine-readable output. All write commands support `--yes` to skip confirmation prompts. Leave create and update also support `--dry-run`, which validates and returns the proposed request without writing it.
@@ -638,7 +639,7 @@ Optional accounting MCP tools are enabled with:
 tp feature accounting enable
 ```
 
-That adds invoices, receipts, credit notes, products/SKUs, client rates, unbilled time, timesheet queries, current user/reference-code reporting, recurring invoices, prepaid drawdown status, and the leave-admin-only `import_leave_balances` tool. More complex accounting diagnostics live in guide-backed Markdown skills so teams can extend the collection without adding a dedicated command for every report.
+That adds invoices, receipts, credit notes, products/SKUs, client rates, unbilled time, timesheet queries, current user/reference-code reporting, recurring invoices, a client's prepaid budget, prepaid drawdown status, and the leave-admin-only `import_leave_balances` tool. More complex accounting diagnostics live in guide-backed Markdown skills so teams can extend the collection without adding a dedicated command for every report.
 
 Developer diagnostics are CLI/skill workflows. Enable the generated developer skills with:
 

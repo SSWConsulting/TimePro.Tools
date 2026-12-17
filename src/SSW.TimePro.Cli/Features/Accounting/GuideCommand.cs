@@ -124,6 +124,7 @@ public sealed record AccountingGuide(
         "ListPaidReceipts",
         "ListCreditNotes",
         "ListClientRates",
+        "GetClientPrepaidBudget",
         "GetPrepaidStatus",
         "QueryTimesheets"
     ];

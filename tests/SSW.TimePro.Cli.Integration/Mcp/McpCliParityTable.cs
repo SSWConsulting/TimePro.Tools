@@ -46,7 +46,7 @@ public sealed record ParityRow(string ToolMethod, string? CliCommandPath)
 }
 
 /// <summary>
-/// The CLI/MCP pairing for all 48 tools. Rows flip <c>ExpectParity</c> to true as the unification
+/// The CLI/MCP pairing for all 49 tools. Rows flip <c>ExpectParity</c> to true as the unification
 /// slices land; the five tools with no CLI command at all are the shrink-only allowlist.
 /// </summary>
 public static class McpCliParityTable
@@ -388,6 +388,13 @@ public static class McpCliParityTable
         new("GetCurrentUser", "user me") { Note = "Separate projections." },
         new("ListLocations", "location info") { Note = "Separate projections." },
         new("GetProjectsSummary", "summary") { Note = "Separate projections." },
+        new("GetClientPrepaidBudget", "prepaid budget")
+        {
+            CliArgs = ["prepaid", "budget", NorthwindApi.ClientId, "--json"],
+            InvokeTool = (h, ct) => h.Accounting.GetClientPrepaidBudget(NorthwindApi.ClientId, ct),
+            ExpectParity = true,
+            Note = "ClientPrepaidBudgetService is shared."
+        },
         new("GetPrepaidStatus", "prepaid summary") { Note = "Separate projections." },
         new("GetPrepaidStatusPdf", "prepaid status") { Note = "CLI writes a file; MCP returns base64." },
 

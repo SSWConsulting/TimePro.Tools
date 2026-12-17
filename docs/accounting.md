@@ -104,6 +104,7 @@ tp recurring get <RECURRING_ID>              # details + product lines
 ### Prepaid drawdown — `tp prepaid`
 
 ```bash
+tp prepaid budget <CLIENT_ID> --json         # client-wide: every prepaid invoice, paid status, credit left
 tp prepaid summary <INVOICE_ID> --json       # structured drawdown totals
 tp prepaid status <INVOICE_ID>               # writes prepaid-<id>.pdf in cwd
 tp prepaid status <INVOICE_ID> --output /tmp/prepaid.pdf
@@ -115,6 +116,15 @@ tp prepaid status <INVOICE_ID> --template <TEMPLATE_ID>
 and `remaining`. The `remaining.exGst` value is sourced from the ledger-backed
 `remainingPrepaidCredit` exposed by the client invoice table endpoint. The PDF
 command remains available when the rendered report is needed.
+
+`tp prepaid budget` answers "how much prepaid credit does this client have?"
+from one read of the client invoice table. It lists each prepaid invoice
+(newest first) with `paymentStatus` (`paid`, `partiallyPaid`, `unpaid`),
+paid and outstanding amounts and `remainingPrepaidCredit`, and totals them.
+`totals.remainingExGst` is the credit left to draw down;
+`totals.remainingOnPaidInvoicesExGst` is the part the client has already paid
+for. Check `warnings` before quoting totals: they flag a truncated invoice
+table, mixed currencies, or a prepaid invoice with no reported credit.
 
 ## Common workflows
 
@@ -263,7 +273,8 @@ Accounting tool names (complete list):
 - Rates / outstanding: `ListClientRates`, `GetClientsWithOutstandingTime`,
   `GetUnbilledTimesheetsForClient`
 - Recurring: `ListRecurringInvoices`, `GetRecurringInvoice`
-- Prepaid: `GetPrepaidStatus` (structured JSON),
+- Prepaid: `GetClientPrepaidBudget` (client-wide budget),
+  `GetPrepaidStatus` (structured JSON),
   `GetPrepaidStatusPdf` (base64-wrapped PDF)
 - Cross-domain: `QueryTimesheets`, `GetCurrentUser`, `ListCategories`,
   `ListBillableTypes`, `ListLocations`, `GetProjectsSummary`

@@ -66,6 +66,7 @@ tp recurring list --client <CLIENT_ID> --json
 tp recurring get <ID>
 
 # Prepaid drawdown
+tp prepaid budget <CLIENT_ID> --json
 tp prepaid summary <INVOICE_ID> --json
 tp prepaid status <INVOICE_ID> --output /tmp/prepaid.pdf
 

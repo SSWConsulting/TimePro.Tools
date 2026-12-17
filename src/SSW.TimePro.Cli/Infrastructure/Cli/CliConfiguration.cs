@@ -45,6 +45,7 @@ using ProductGet = SSW.TimePro.Cli.Features.Products.GetCommand;
 using ProductDiscounts = SSW.TimePro.Cli.Features.Products.DiscountsCommand;
 using RecurringList = SSW.TimePro.Cli.Features.Recurring.ListCommand;
 using RecurringGet = SSW.TimePro.Cli.Features.Recurring.GetCommand;
+using PrepaidBudget = SSW.TimePro.Cli.Features.Prepaid.BudgetCommand;
 using PrepaidStatus = SSW.TimePro.Cli.Features.Prepaid.StatusCommand;
 using PrepaidSummary = SSW.TimePro.Cli.Features.Prepaid.SummaryCommand;
 using UnbilledList = SSW.TimePro.Cli.Features.Unbilled.ListCommand;
@@ -460,6 +461,8 @@ public static class CliConfiguration
         config.AddBranch("prepaid", pp =>
         {
             pp.SetDescription("Prepaid drawdown reports");
+            pp.AddCommand<PrepaidBudget>("budget")
+                .WithDescription("Show a client's prepaid budget across all prepaid invoices");
             pp.AddCommand<PrepaidSummary>("summary")
                 .WithDescription("Show structured prepaid drawdown totals for an invoice");
             pp.AddCommand<PrepaidStatus>("status")
